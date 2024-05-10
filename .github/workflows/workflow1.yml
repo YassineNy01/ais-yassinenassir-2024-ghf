@@ -1,10 +1,8 @@
-
-
 name: Workflow1
 on:
     push:
         branches:
-                            - main  
+                - main  
 jobs:
       test:
             runs-on: ubuntu-latest
@@ -15,7 +13,8 @@ jobs:
                 with:
                   distribution: 'temurin'
                   java-version: '17'
-              - run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
+              - name: Test
+              - run: mvn test
                   
 
             
