@@ -29,7 +29,7 @@ public class FilmUITest {
     public void setup() {
         this.driver = new ChromeDriver();
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(2));
-	options.addArguments('--headless');
+	options.addArguments("--headless");
     }
 
 	@AfterEach
