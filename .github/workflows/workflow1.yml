@@ -15,7 +15,7 @@ jobs:
                 with:
                   distribution: 'temurin'
                   java-version: '17'
-              - run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUItest
+              - run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
                   
 
             
