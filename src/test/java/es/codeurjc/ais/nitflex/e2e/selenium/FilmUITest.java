@@ -27,13 +27,15 @@ public class FilmUITest {
     protected WebDriverWait wait;
 
     @BeforeEach
-    public void setup() {
-        
-	ChromeOptions options = new ChromeOptions();
-	options.addArguments("--headless");
-	driver = new ChromeDriver(options);
+	public void setup() {
+    	ChromeOptions options = new ChromeOptions();
+    	options.addArguments("--headless");
+    	driver = new ChromeDriver(options);
+    
+    	// Inicializamos WebDriverWait con un tiempo de espera explícito de 10 segundos
+   	 wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+}
 
-    }
 
 	@AfterEach
 	public void teardown() {
