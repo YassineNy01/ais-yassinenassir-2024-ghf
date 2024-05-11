@@ -3,8 +3,8 @@ name: Workflow1
 on:
   push:
     branches:
-      - '*'
-      - '!main'
+     
+      - main
 
 jobs:
   test:
