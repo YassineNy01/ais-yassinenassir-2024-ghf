@@ -1,0 +1,25 @@
+name: Workflow1
+
+on:
+  push:
+    branches:
+      - '*'
+      - '!main'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Run unit tests
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.FilmServiceUnitaryTest
+      - name: Run integration tests
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
