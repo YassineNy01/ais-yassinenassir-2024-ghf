@@ -1,5 +1,5 @@
 package es.codeurjc.ais.nitflex.e2e.selenium;
-
+import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
