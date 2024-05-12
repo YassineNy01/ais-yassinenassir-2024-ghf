@@ -21,6 +21,7 @@ jobs:
           java-version: '17'
       - name: Run unit tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.FilmServiceUnitaryTest
-             mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.AppTest
+      - name: Run unit tests 
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.AppTest
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
