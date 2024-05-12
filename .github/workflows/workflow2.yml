@@ -19,13 +19,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      # Ejecutar pruebas unitarias
       - name: Run unit tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.FilmServiceUnitaryTest
-
-      # Ejecutar pruebas de integración
+      - name: Run unit test mios
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.AppTest
+      
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
+      - name: Run integration test mios
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsTest
 
       # Ejecutar pruebas end-to-end (Selenium)
       - name: Run end-to-end tests
