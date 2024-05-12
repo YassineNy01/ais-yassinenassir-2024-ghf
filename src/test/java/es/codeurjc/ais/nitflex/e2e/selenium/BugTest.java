@@ -23,6 +23,8 @@ import es.codeurjc.ais.nitflex.Application;
 public class BugTest {
 	
 	private WebDriver driver;
+	private WebDriverWait wait;
+
 	@LocalServerPort
 	int port;
 	 @BeforeEach
