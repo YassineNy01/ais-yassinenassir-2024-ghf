@@ -19,7 +19,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - name: Run unit tests
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.*
+        run: mvn -X test -Dtest=es.codeurjc.ais.nitflex.unitary.*
       
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
