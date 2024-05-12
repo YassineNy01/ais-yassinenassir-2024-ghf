@@ -1,6 +1,6 @@
-package es.codeurjc.ais.Practica2_yassine_marta;
+package es.codeurjc.ais.nitflex.e2e.selenium;
 
-
+import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
@@ -10,6 +10,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
@@ -23,10 +26,14 @@ public class BugTest {
 	@LocalServerPort
 	int port;
 	 @BeforeEach
-	  public void setUp() {
-	        
-	         driver = new ChromeDriver();
-	    }
+	 public void setup() {
+    	ChromeOptions options = new ChromeOptions();
+    	options.addArguments("--headless");
+    	driver = new ChromeDriver(options);
+    
+    	// Inicializamos WebDriverWait con un tiempo de espera explícito de 10 segundos
+   	 wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        }
 	@AfterEach
 	  public void tearDown() {
 	        if (driver != null) {
