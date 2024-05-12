@@ -26,4 +26,4 @@ jobs:
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
       - name: Run integration test mios
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.UrlUtilsTest
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsTest
