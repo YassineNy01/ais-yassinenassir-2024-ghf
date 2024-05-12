@@ -3,8 +3,8 @@ name: Workflow1
 on:
   push:
     branches:
-      - '*'
-      - '!main'
+      
+      - main
 
 jobs:
   test:
@@ -20,8 +20,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - name: Run unit tests
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.FilmServiceUnitaryTest
-      - name: Run unit tests 
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.AppTest
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.*
+      -
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
