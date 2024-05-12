@@ -35,6 +35,7 @@ public class AppTest {
     
     		// Inicializamos WebDriverWait con un tiempo de espera explícito de 10 segundos
    		 wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	 }
 	@AfterEach
 	  public void tearDown() {
 	        if (driver != null) {
