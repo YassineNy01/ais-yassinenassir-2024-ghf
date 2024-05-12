@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>es.codeurjc.ais</groupId> 
-	<artifactId>practica_4-5_testing</artifactId>
+	<artifactId>practica_4-5_testing</artifactId> 
 	<version>0.1.0</version>
 	
 	<parent>
