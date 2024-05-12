@@ -1,4 +1,4 @@
-package es.codeurjc.ais.Practica2_yassine_marta;
+package es.codeurjc.ais.nitflex.e2e.selenium;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
