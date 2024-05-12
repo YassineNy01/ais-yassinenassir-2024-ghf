@@ -1,7 +1,5 @@
 package es.codeurjc.ais.yassinenymartaga;
 
-
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
