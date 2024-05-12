@@ -67,7 +67,6 @@ public class AppTest {
         
         WebElement allfilms=driver.findElement(By.id("all-films"));
         allfilms.click();
-        this.wait.until(ExpectedConditions.textToBe(By.id("film-title"), "Dune"));
     
         assertTrue(driver.getPageSource().contains("Dune"));
      
@@ -98,7 +97,6 @@ public class AppTest {
         
         WebElement allfilms=driver.findElement(By.id("all-films"));
         allfilms.click();
-	 this.wait.until(ExpectedConditions.textToBe(By.id("film-title"), "Dune"));
 
         assertFalse(driver.getPageSource().contains("Dune"));
     }
