@@ -21,6 +21,6 @@ jobs:
       - name: Run unit tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.FilmServiceUnitaryTest
       - name: Run unit
-        run: mvn test -Dtest=src/test/java/es/codeurjc/ais/nitflex/unitary/AppTest.java
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.AppTest
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
