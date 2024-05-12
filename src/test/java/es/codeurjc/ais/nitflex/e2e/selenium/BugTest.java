@@ -75,7 +75,7 @@ public class BugTest {
         titleinput.sendKeys("Nuevo titulo de pelicula");      
        
         WebElement cancelButton = driver.findElement(By.xpath("//button[contains(text(),"
-        		+ "'Cancelar')]"));
+        		+ "'Cancel')]"));
         cancelButton.click();
         
         assertTrue(driver.getPageSource().contains("2021"));
