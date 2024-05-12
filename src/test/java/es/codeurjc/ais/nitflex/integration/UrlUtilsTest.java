@@ -1,4 +1,4 @@
-package es.codeurjc.ais.yassinenymartaga;
+package es.codeurjc.ais.nitflex.integration;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.web.server.ResponseStatusException;
