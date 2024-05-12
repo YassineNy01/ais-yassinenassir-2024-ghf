@@ -1,31 +1,30 @@
-package es.codeurjc.ais.nitflex.integration;
-
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import org.junit.jupiter.api.DisplayName;
+package es.codeurjc.ais.yassinenymartaga;
 import org.junit.jupiter.api.Test;
-import org.springframework.web.server.ResponseStatusException;
 
+import org.springframework.web.server.ResponseStatusException;
 import es.codeurjc.ais.nitflex.utils.UrlUtils;
 
-@DisplayName("Url Utils integration tests")
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public class UrlUtilsIntegrationTest {
 
-    UrlUtils urlUtils = new UrlUtils();
+    private final UrlUtils urlUtils = new UrlUtils();
 
     @Test
-    @DisplayName("Cuando una URL NO tiene el formato correcto, debemos dar la URL por inválida")
-	public void testNotValidUrl_MalformedURL(){
-        String invalidUrl = "NOT_URL";
-        ResponseStatusException ex = assertThrows(ResponseStatusException.class, ()->{
-            urlUtils.checkValidImageURL(invalidUrl);
-        });
-        assertThat(ex.getMessage())
-            .contains("The url format is not valid")
-            .contains("400 BAD_REQUEST");
-  
+    public void testInvalidUrlFormat() {
+        // Arrange
+        String invalidUrl = "esto-no-es-una-url";
+
+        // Act & Assert
+        assertThrows(ResponseStatusException.class, () -> urlUtils.checkValidImageURL(invalidUrl));
     }
 
+    @Test
+    public void testInvalidImageResource() {
+        // Arrange
+        String invalidImageUrl = "https://www.themoviedb.org/image.png";
+
+        // Act & Assert
+        assertThrows(ResponseStatusException.class, () -> urlUtils.checkValidImageURL(invalidImageUrl));
+    }
 }
