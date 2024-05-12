@@ -3,8 +3,7 @@ name: Workflow1
 on:
   push:
     branches:
-      - '*'
-      - '!main'
+              - main
 
 jobs:
   test:
@@ -21,5 +20,10 @@ jobs:
           java-version: '17'
       - name: Run unit tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.FilmServiceUnitaryTest
+      - name: Run unit test mios
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.unitary.AppTest
+      
       - name: Run integration tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsIntegrationTest
+      - name: Run integration test mios
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.integration.UrlUtilsTest
