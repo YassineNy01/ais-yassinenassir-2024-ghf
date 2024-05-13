@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+
 permissions:
   id-token: write
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,11 +30,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Generate Docker image
-        run: mvn spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=${{ secrets.DOCKERHUB_USERNAME }}/anuncios:latest-${{ github.sha }}
+        run: mvn spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest-${{ github.sha }}
 
       - name: Push Docker image to Docker Hub
         run: |
-             docker push ${{ secrets.DOCKERHUB_USERNAME }}/anuncios:latest-${{ github.sha }}
+             docker push ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest-${{ github.sha }}
 
 
   deploy:
@@ -49,9 +51,7 @@ jobs:
       run: |
             az container create \
             -resource-group ${{ secrets.AZURE_GROUP }} \
-            -name anuncios \
-            -image ${{ secrets.DOCKERHUB_USERNAME }}/anuncios:latest \
-            -dns-name-label ais-anuncios \
+            -name nitflex \
+            -image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest \
+            -dns-name-label ais-nitflex \
             -ports 8080
-
-      
