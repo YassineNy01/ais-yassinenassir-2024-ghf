@@ -28,7 +28,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Generate Docker image
-        run: mvn spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=${{ secrets.DOCKERHUB_USERNAME }}/anuncios:v1
+        run: mvn spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=${{ secrets.DOCKERHUB_USERNAME }}/anuncios:latest-${{ github.sha }}
 
       - name: Push Docker image to Docker Hub
         run: |
@@ -47,7 +47,7 @@ jobs:
     - name: 'Run az commands to deploy container'
       run: |
             az container create \
-            -resource-group ${{ secrets.AZURE_GROUP }} \
+            -resource-group ${{ ais-group }} \
             -name anuncios \
             -image ${{ secrets.DOCKERHUB_USERNAME }}/anuncios:latest \
             -dns-name-label ais-anuncios \
