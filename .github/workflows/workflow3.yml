@@ -52,6 +52,6 @@ jobs:
            az container create \
             --resource-group ${{ secrets.AZURE_GROUP }} \
             --name nitflex \
-            --image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest \
+            --image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest-${{ github.sha }} \
             --dns-name-label ais-mipractica4 \
             --ports 8080
