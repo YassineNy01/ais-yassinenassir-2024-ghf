@@ -63,5 +63,5 @@ jobs:
             --dns-name-label ais-mipractica4 \
             --ports 8080
     - name: Smoke test
-      run: mvn test -Dhost=http://ais-mipractica4.westeurope.azurecontainer.io 
+      run: mvn test -Dtest=es.codeurjc.ais.nitflex.smoke.SmokeTest -Dhost=http://ais-mipractica4.westeurope.azurecontainer.io 
      
