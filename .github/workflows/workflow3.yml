@@ -53,5 +53,5 @@ jobs:
             --resource-group ${{ secrets.AZURE_GROUP }} \
             --name nitflex \
             --image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest \
-            --dns-name-label ais-nitflex \
+            --dns-name-label ais-mipractica4 \
             --ports 8080
