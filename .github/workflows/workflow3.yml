@@ -49,9 +49,9 @@ jobs:
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
     - name: 'Run az commands to deploy container'
       run: |
-            az container create \
-            -resource-group ${{ secrets.AZURE_GROUP }} \
-            -name nitflex \
-            -image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest \
-            -dns-name-label ais-nitflex \
+            az container create 
+            -resource-group ${{ secrets.AZURE_GROUP }} 
+            -name nitflex 
+            -image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest 
+            -dns-name-label ais-nitflex 
             -ports 8080
