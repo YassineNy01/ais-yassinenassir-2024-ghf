@@ -55,3 +55,5 @@ jobs:
             --image ${{ secrets.DOCKERHUB_USERNAME }}/nitflex:latest-${{ github.sha }} \
             --dns-name-label ais-mipractica4 \
             --ports 8080
+    - name: Smoke test
+      run: mvn -Dhost=http://ais-mipractica4.westeurope.azurecontainer.io test
