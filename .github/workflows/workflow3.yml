@@ -47,7 +47,7 @@ jobs:
     - name: 'Run az commands to deploy container'
       run: |
             az container create \
-            -resource-group ${{ ais-group }} \
+            -resource-group ${{ secrets.AZURE_GROUP  }} \
             -name anuncios \
             -image ${{ secrets.DOCKERHUB_USERNAME }}/anuncios:latest \
             -dns-name-label ais-anuncios \
