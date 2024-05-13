@@ -18,3 +18,11 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+     
+      - name: Build Docker image
+        run: |
+          docker build -t nitflex:${{ github.sha }} .
+
+      - name: Tag Docker image
+        run: |
+          docker tag nitflex:${{ github.sha }} your-docker-username/nitflex:${{ github.sha }}
