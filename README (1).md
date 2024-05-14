@@ -1,6 +1,6 @@
 # AIS-Practicas-4y5-2024 
 
-Autor(es): Michel Maes Bermejo
+Autor: Yassine NASSIR
 
 [Repositorio](https://github.com/YassineNy01/ais-y.nassir-2024-ghf)
 
