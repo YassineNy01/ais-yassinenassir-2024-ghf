@@ -7,7 +7,7 @@ Autor(es): Michel Maes Bermejo
 [Aplicación Azure](http://ais-nitflex.westeurope.azurecontainer.io:8080)
 
 ## Desarrollo con GitHubFlow (Práctica 5)
-
+ 
 Una vez creados los workflows y funcionando estos, pasamos a crear la nueva funcionalidad utilizando GithubFlow:
 
 Clonamos el repositorio
