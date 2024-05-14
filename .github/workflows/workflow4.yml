@@ -1,25 +1,25 @@
 name: Workflow4
-
 on:
   schedule:
-    - cron: '52 18 * * *' # Se ejecutará cada noche
-
+    - cron: '02 19 * * *' 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+    test:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - name: Set up JDK 17
+            uses: actions/setup-java@v4
+            with:
+              distribution: 'temurin'
+              java-version: '17'
+          - name: Run end-to-end tests on Chrome (Linux)
+            run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=linux -Dbrowser=chrome
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Run end-to-end tests on Chrome (Linux)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=linux -Dbrowser=chrome
-
-      - name: Run end-to-end tests on Firefox (Windows)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=firefox
-
-      - name: Run end-to-end tests on Edge (Windows)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=edge
-
-      - name: Run end-to-end tests on Safari (MacOS)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=macos -Dbrowser=safari
+          - name: Run end-to-end tests on Firefox (Windows)
+            run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=firefox
+      
+          - name: Run end-to-end tests on Edge (Windows)
+            run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=edge
+      
+          - name: Run end-to-end tests on Safari (MacOS)
+            run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=macos -Dbrowser=safari
