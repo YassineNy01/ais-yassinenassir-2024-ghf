@@ -2,11 +2,7 @@ name: Workflow4
 
 on:
   schedule:
-    - cron: '08 18 * * *' # Se ejecutará cada noche
-
-permissions:
-  id-token: write
-  contents: read
+    - cron: '42 18 * * *' # Se ejecutará cada noche
 
 jobs:
   test:
