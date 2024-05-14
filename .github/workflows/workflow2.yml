@@ -31,8 +31,9 @@ jobs:
 
       # Ejecutar pruebas end-to-end (Selenium)
       - name: Run end-to-end tests
-        run: |
-          mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
-          mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.AppTest
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
+      - name: Run end-to-end tests mios 
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.AppTest
+
           
 
