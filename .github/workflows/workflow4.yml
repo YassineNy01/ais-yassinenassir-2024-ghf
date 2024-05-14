@@ -1,1 +1,29 @@
+name: Workflow4
 
+on:
+  schedule:
+    - cron: '08 18 * * *' # Se ejecutará cada noche
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run end-to-end tests on Chrome (Linux)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=linux -Dbrowser=chrome
+
+      - name: Run end-to-end tests on Firefox (Windows)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=firefox
+
+      - name: Run end-to-end tests on Edge (Windows)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=edge
+
+      - name: Run end-to-end tests on Safari (MacOS)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=macos -Dbrowser=safari
