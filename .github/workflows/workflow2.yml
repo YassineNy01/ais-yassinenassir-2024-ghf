@@ -32,15 +32,6 @@ jobs:
       # Ejecutar pruebas end-to-end (Selenium)
       - name: Run end-to-end tests
         run: |
-          # Configurar Selenium y ejecutar pruebas E2E
-          # Descargar y configurar el navegador Chrome
-          wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-          echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-          sudo apt-get update && sudo apt-get install -y google-chrome-stable
-          # Descargar WebDriver para Chrome
-          wget -q https://chromedriver.storage.googleapis.com/94.0.4606.61/chromedriver_linux64.zip
-          unzip chromedriver_linux64.zip
-          # Ejecutar las pruebas E2E con Selenium
           mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
           mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.AppTest
           
