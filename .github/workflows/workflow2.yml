@@ -43,3 +43,5 @@ jobs:
           # Ejecutar las pruebas E2E con Selenium
           mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
           mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.AppTest
+          
+
