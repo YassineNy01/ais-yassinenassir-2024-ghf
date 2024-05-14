@@ -1,7 +1,7 @@
 name: Workflow4
 on:
   schedule:
-    - cron: '02 19 * * *' 
+    - cron: '00 00 * * *' 
 jobs:
     test:
         runs-on: ubuntu-latest
