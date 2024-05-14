@@ -2,7 +2,7 @@ name: Workflow3
 
 on:
   push:
-    branches:
+    branches:m
       - main
 
 permissions:
