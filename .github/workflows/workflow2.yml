@@ -34,5 +34,6 @@ jobs:
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
       - name: Run end-to-end tests mios 
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.AppTest
+
           
 
