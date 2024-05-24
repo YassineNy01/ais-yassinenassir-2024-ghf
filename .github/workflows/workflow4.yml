@@ -1,7 +1,9 @@
 name: Workflow4
 on:
-  schedule:
-    - cron: '00 * * * *' 
+  push:
+    branches:
+      - '*'
+      - '!main'
 jobs:
     test:
         runs-on: ubuntu-latest
