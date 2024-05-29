@@ -26,16 +26,17 @@ jobs:
           java-version: '17'
 
       - name: Install browser drivers and dependencies
+        if: startsWith(matrix.os, 'ubuntu')
         run: |
-          if [ "${{ matrix.os }}" == 'ubuntu-latest' ]; then
-            sudo apt-get update
-            sudo apt-get install -y chromium-chromedriver
-            sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
-          elif [ "${{ matrix.os }}" == 'windows-latest' ]; then
-            choco install firefox -y
-            choco install microsoft-edge -y
-          fi
+          sudo apt-get update
+          sudo apt-get install -y chromium-chromedriver
+          sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+
+      - name: Install browser drivers and dependencies
+        if: startsWith(matrix.os, 'windows')
+        run: |
+          choco install firefox -y
+          choco install microsoft-edge -y
 
       - name: Run tests
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=${{ matrix.os }} -Dbrowser=${{ matrix.browser }}
-
