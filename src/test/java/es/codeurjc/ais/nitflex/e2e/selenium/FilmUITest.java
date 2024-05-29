@@ -10,6 +10,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.safari.SafariOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -51,20 +57,19 @@ public class FilmUITest {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(2));
     }
 
-
-	@AfterEach
-	public void teardown() {
-		if (this.driver != null) {
+    @AfterEach
+    public void teardown() {
+        if (this.driver != null) {
             this.driver.quit();
-		}
+        }
     }
 
     @Test
     @DisplayName("Añadir una nueva película y comprobar que se ha creado")
-	public void createFilmTest() throws Exception {
+    public void createFilmTest() throws Exception {
 
         // GIVEN: Partiendo de que estamos en la página principal de la web
-        this.driver.get("http://localhost:"+this.port+"/");
+        this.driver.get("http://localhost:" + this.port + "/");
 
         // WHEN: Creamos un nueva película
 
@@ -84,7 +89,6 @@ public class FilmUITest {
         driver.findElement(By.id("Save")).click();
 
         // THEN: Esperamos que la película creada aparezca en la nueva página resultante
-
         this.wait.until(ExpectedConditions.textToBe(By.id("film-title"), title));
     }
 
