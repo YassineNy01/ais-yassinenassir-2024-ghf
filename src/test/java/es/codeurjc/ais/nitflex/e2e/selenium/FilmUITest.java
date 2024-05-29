@@ -34,20 +34,20 @@ public class FilmUITest {
 
     @BeforeEach
     public void setup() {
-        String browser = System.getProperty("browser", "chrome");
-        String platform = System.getProperty("platform", "linux");
+        String browser = System.getProperty("browser", "chrome").toLowerCase();
+        String platform = System.getProperty("platform", "linux").toLowerCase();
 
-        if ("chrome".equalsIgnoreCase(browser) && "linux".equalsIgnoreCase(platform)) {
+        if ("chrome".equals(browser) && "linux".equals(platform)) {
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--headless");
             this.driver = new ChromeDriver(options);
-        } else if ("firefox".equalsIgnoreCase(browser) && "windows".equalsIgnoreCase(platform)) {
+        } else if ("firefox".equals(browser) && "windows".equals(platform)) {
             FirefoxOptions options = new FirefoxOptions();
             this.driver = new FirefoxDriver(options);
-        } else if ("edge".equalsIgnoreCase(browser) && "windows".equalsIgnoreCase(platform)) {
+        } else if ("edge".equals(browser) && "windows".equals(platform)) {
             EdgeOptions options = new EdgeOptions();
             this.driver = new EdgeDriver(options);
-        } else if ("safari".equalsIgnoreCase(browser) && "macos".equalsIgnoreCase(platform)) {
+        } else if ("safari".equals(browser) && "macos".equals(platform)) {
             SafariOptions options = new SafariOptions();
             this.driver = new SafariDriver(options);
         } else {
@@ -93,3 +93,4 @@ public class FilmUITest {
     }
 
 }
+
