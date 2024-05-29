@@ -77,7 +77,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
     - name: Run Smoke Test 
-      run: mvn test -Dtest=es.codeurjc.ais.nitflex.smoke.SmokeTest -Dhost=http://http://ais-mipractica4.westeurope.azurecontainer.io:8080//
+      run: mvn test -Dtest=es.codeurjc.ais.nitflex.smoke.SmokeTest -Dhost=http://ais-mipractica4.westeurope.azurecontainer.io:8080/
 
           
     
