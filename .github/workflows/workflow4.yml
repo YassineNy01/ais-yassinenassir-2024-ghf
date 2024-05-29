@@ -39,4 +39,5 @@ jobs:
           choco install microsoft-edge -y
 
       - name: Run tests
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=${{ matrix.os }} -Dbrowser=${{ matrix.browser }}
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dbrowser=${{ matrix.browser }} -Dplatform=${{ matrix.os }}
+
