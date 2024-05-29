@@ -27,14 +27,29 @@ public class FilmUITest {
     protected WebDriverWait wait;
 
     @BeforeEach
-	public void setup() {
-    	ChromeOptions options = new ChromeOptions();
-    	options.addArguments("--headless");
-    	driver = new ChromeDriver(options);
-    
-    	// Inicializamos WebDriverWait con un tiempo de espera explícito de 10 segundos
-   	 wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-}
+    public void setup() {
+        String browser = System.getProperty("browser", "chrome");
+        String platform = System.getProperty("platform", "linux");
+
+        if ("chrome".equalsIgnoreCase(browser) && "linux".equalsIgnoreCase(platform)) {
+            ChromeOptions options = new ChromeOptions();
+            options.addArguments("--headless");
+            this.driver = new ChromeDriver(options);
+        } else if ("firefox".equalsIgnoreCase(browser) && "windows".equalsIgnoreCase(platform)) {
+            FirefoxOptions options = new FirefoxOptions();
+            this.driver = new FirefoxDriver(options);
+        } else if ("edge".equalsIgnoreCase(browser) && "windows".equalsIgnoreCase(platform)) {
+            EdgeOptions options = new EdgeOptions();
+            this.driver = new EdgeDriver(options);
+        } else if ("safari".equalsIgnoreCase(browser) && "macos".equalsIgnoreCase(platform)) {
+            SafariOptions options = new SafariOptions();
+            this.driver = new SafariDriver(options);
+        } else {
+            throw new IllegalArgumentException("Unsupported browser or platform");
+        }
+
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+    }
 
 
 	@AfterEach
