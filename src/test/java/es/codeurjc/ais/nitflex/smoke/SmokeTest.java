@@ -32,8 +32,12 @@ public class SmokeTest {
     @Test
     public void testApplicationIsDeployed() {
         String host = System.getProperty("host", "http://localhost:8080");
+        if (!host.startsWith("http")) {
+            host = "http://" + host;
+        }
         driver.get(host);
         WebElement bienvenida = driver.findElement(By.cssSelector(".ui.header"));
         assertEquals("Welcome to Nitflex", bienvenida.getText());
     }
 }
+
