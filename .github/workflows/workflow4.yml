@@ -1,43 +1,78 @@
 name: Workflow4
-
 on:
-  push:
-    branches:
-      - main
   schedule:
-    - cron: '0 0 * * *'
-
+    - cron: '* * * * *'
 jobs:
-  test:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        browser: [chrome, firefox, edge, safari]
-
+  smoke-test:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Install browser drivers and dependencies
-        if: startsWith(matrix.os, 'ubuntu')
+      - name: Install ChromeDriver
         run: |
           sudo apt-get update
           sudo apt-get install -y chromium-chromedriver
           sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+      - name: Run smoke test
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.smoke.SmokeTest -Dhost=http://ais-mipractica4.westeurope.azurecontainer.io:8080
 
-      - name: Install browser drivers and dependencies
-        if: startsWith(matrix.os, 'windows')
+  test-linux-chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Install ChromeDriver
         run: |
-          choco install firefox -y
-          choco install microsoft-edge -y
-
-      - name: Run tests
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dbrowser=${{ matrix.browser }} -Dplatform=${{ matrix.os }}
-
+          sudo apt-get update
+          sudo apt-get install -y chromium-chromedriver
+          sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+      - name: Run end-to-end tests on Chrome (Linux)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=linux -Dbrowser=chrome
+  
+  test-windows-firefox:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Install Firefox
+        run: choco install firefox
+      - name: Run end-to-end tests on Firefox (Windows)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=firefox
+  
+  test-windows-edge:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Install Edge
+        run: choco install microsoft-edge
+      - name: Run end-to-end tests on Edge (Windows)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=edge
+  
+  test-macos-safari:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Run end-to-end tests on Safari (MacOS)
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=macos -Dbrowser=safari
