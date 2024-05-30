@@ -1,7 +1,7 @@
 name: Workflow4
 on:
   schedule:
-    - cron: '05 13 * * *'
+    - cron: '28 16 * * *'
 jobs:
   smoke-test:
     runs-on: ubuntu-latest
@@ -16,7 +16,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y chromium-chromedriver
-          sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+          if [ ! -e /usr/bin/chromedriver ]; then
+            sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+          fi
       - name: Run smoke test
         run: mvn test -Dtest=es.codeurjc.ais.nitflex.smoke.SmokeTest -Dhost=http://ais-mipractica4.westeurope.azurecontainer.io:8080
 
@@ -33,10 +35,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y chromium-chromedriver
-          sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+          if [ ! -e /usr/bin/chromedriver ]; then
+            sudo ln -sf /usr/lib/chromium-browser/chromedriver /usr/bin/chromedriver
+          fi
       - name: Run end-to-end tests on Chrome (Linux)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=linux -Dbrowser=chrome
-  
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
+
   test-windows-firefox:
     runs-on: windows-latest
     steps:
@@ -49,8 +53,8 @@ jobs:
       - name: Install Firefox
         run: choco install firefox
       - name: Run end-to-end tests on Firefox (Windows)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=firefox
-  
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
+
   test-windows-edge:
     runs-on: windows-latest
     steps:
@@ -63,8 +67,8 @@ jobs:
       - name: Install Edge
         run: choco install microsoft-edge
       - name: Run end-to-end tests on Edge (Windows)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=windows -Dbrowser=edge
-  
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
+
   test-macos-safari:
     runs-on: macos-latest
     steps:
@@ -75,4 +79,5 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - name: Run end-to-end tests on Safari (MacOS)
-        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest -Dplatform=macos -Dbrowser=safari
+        run: mvn test -Dtest=es.codeurjc.ais.nitflex.e2e.selenium.FilmUITest
+
