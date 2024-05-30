@@ -1,7 +1,7 @@
 name: Workflow4
 on:
   schedule:
-    - cron: '* * * * *'
+    - cron: '05 13 * * *'
 jobs:
   smoke-test:
     runs-on: ubuntu-latest
