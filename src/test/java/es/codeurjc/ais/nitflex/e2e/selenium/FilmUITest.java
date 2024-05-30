@@ -1,7 +1,6 @@
 package es.codeurjc.ais.nitflex.e2e.selenium;
 
 import java.time.Duration;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -20,7 +19,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
-
 import es.codeurjc.ais.nitflex.Application;
 
 @SpringBootTest(classes = Application.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -37,26 +35,38 @@ public class FilmUITest {
         String browser = System.getProperty("browser", "chrome").toLowerCase();
         String platform = System.getProperty("platform", "linux").toLowerCase();
 
-        if ("chrome".equals(browser) && "linux".equals(platform)) {
-            ChromeOptions options = new ChromeOptions();
-            options.addArguments("--headless");
-            this.driver = new ChromeDriver(options);
-        } else if ("firefox".equals(browser) && "windows".equals(platform)) {
-            FirefoxOptions options = new FirefoxOptions();
-            this.driver = new FirefoxDriver(options);
-        } else if ("edge".equals(browser) && "windows".equals(platform)) {
-            EdgeOptions options = new EdgeOptions();
-            this.driver = new EdgeDriver(options);
-        } else if ("safari".equals(browser) && "macos".equals(platform)) {
-            SafariOptions options = new SafariOptions();
-            this.driver = new SafariDriver(options);
-        } else {
-            throw new IllegalArgumentException("Unsupported browser or platform");
+        switch (browser) {
+            case "chrome":
+                if ("linux".equals(platform)) {
+                    ChromeOptions chromeOptions = new ChromeOptions();
+                    chromeOptions.addArguments("--headless");
+                    this.driver = new ChromeDriver(chromeOptions);
+                }
+                break;
+            case "firefox":
+                if ("windows".equals(platform)) {
+                    FirefoxOptions firefoxOptions = new FirefoxOptions();
+                    this.driver = new FirefoxDriver(firefoxOptions);
+                }
+                break;
+            case "edge":
+                if ("windows".equals(platform)) {
+                    EdgeOptions edgeOptions = new EdgeOptions();
+                    this.driver = new EdgeDriver(edgeOptions);
+                }
+                break;
+            case "safari":
+                if ("macos".equals(platform)) {
+                    SafariOptions safariOptions = new SafariOptions();
+                    this.driver = new SafariDriver(safariOptions);
+                }
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported browser or platform");
         }
 
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(2));
     }
-
     @AfterEach
     public void teardown() {
         if (this.driver != null) {
