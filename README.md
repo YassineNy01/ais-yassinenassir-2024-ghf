@@ -45,7 +45,7 @@ git add .
 git commit -m "Feature: Cancel button arreglado y test creado" 
 git push origin feature/fix-cancel-button
 ```
-el primer comando me suma todo los cambios de mi nueva rama ,el segundo para dejar un commit com el mensaje -m y el tercero hace el psuh que me lo envia al repositoria original.
+el primer comando me suma todo los cambios de mi nueva rama ,el segundo para dejar un commit com el mensaje -m y el tercero hace el psuh que me lo envia al repositorio original.
 
 Y como no tengo compañero de trabajo he hecho cada pull-request por separado y no me salienron conflictos.
 Lo que falta despues de agregar mi rama es el pull-request.
@@ -59,7 +59,8 @@ y al hacer merge se me ejecuta el workflow3
 
 
 
-Y ahora especifico los comandos que se tienen que ejecutar en consola para
+Y ahora especifico los comandos que se tienen que ejecutar en consola para poder hacer merge 
+
 Ejecutando esto comandos que con orden 
 ```
 git checkout main
@@ -74,7 +75,13 @@ Aqui dejo las fotos del pull hecho manuelmente:
 
 **Funcionalidad 1**
 
-Los primeros pasos eran basicamente lo mismos que el fix1 he cambiado a la rama feature/validate-movie-year y despues me fui al VSCode para empezar a crear la funcionalidad de esta manera:
+Los primeros pasos eran basicamente lo mismos que el fix1 he cambiado a la rama feature/validate-movie-year 
+```
+git checkout feature/validate-movie-year
+```
+
+
+y despues me fui al VSCode para empezar a crear la funcionalidad de esta manera:
 
 El cambio para no accepta peliculas de año inferior a 1895
 ![Captura](filmserviceyear.png)
