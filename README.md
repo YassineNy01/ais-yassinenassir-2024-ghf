@@ -11,13 +11,9 @@ Autor(es): Yassine Nassir
 ![Captura](Nitflex.png)
 
 # Ais-Practica 5-2024
-Artefactos docker
-[Imagen docker](https://hub.docker.com/layers/yassineny01/nitflex/latest-32d9f1c140eace66490e311c4ddb8ad3d45c2b48/images/sha256-d321ef0f169b3eb66cb152847b2fe0fd7ed458d9cfbd949f5b1dbb34f15511c9?context=explore) 
-
-El tag es el siguiente : latest-32d9f1c140eace66490e311c4ddb8ad3d45c2b48
 
 
-[Aplicación Azure](http://ais-mipractica4.westeurope.azurecontainer.io:8080/)
+
 
 
 **Pasos:**
@@ -57,14 +53,12 @@ Como estoy solo he hecho el pull-request manualmente ya que no podia hacerlo con
 
 [Workflow2](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9319932984)
 
-y al hacer merge se me ejecuta el workflow3 y el workflow4
+y al hacer merge se me ejecuta el workflow3
 
 [Workflow3](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9319953557)
 
 
-[Workflow4](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9319953553)
 
-en este workflow solo me funciona la opcion de Safari MacOs
 Y ahora especifico los comandos que se tienen que ejecutar en consola para
 Ejecutando esto comandos que con orden 
 ```
@@ -77,6 +71,55 @@ Aqui dejo las fotos del pull hecho manuelmente:
 
 ![Captura](fix1_1.png)
 ![Captura](fix1test.png)
+
+**Funcionalidad 1**
+
+Los primeros pasos eran basicamente lo mismos que el fix1 he cambiado a la rama feature/validate-movie-year y despues me fui al VSCode para empezar a crear la funcionalidad de esta manera:
+
+El cambio para no accepta peliculas de año inferior a 1895
+![Captura](filmserviceyear.png)
+
+El test unitario para comprobar si sale la excepcion 
+![Captura](mockitofilm.png)
+
+El test e2e para comprobar que al crear una peli erronea sale la excepcion expectada
+![Captura](filme2etest.png)
+
+Despues de estos pasos y comprobando que funcionan todos estos test ejecuto lo siguiente
+![Captura](funci1_pr.png)
+
+Es como la parte del fix1 con el add y commit y push,despues de esto hago el pull request y como estoy solo lo hice desde navegador
+
+![Captura](funci_pr.png)
+
+Y otra vez se me ejecutado el workflow 2 con el check del pull y despues del merge me salio el workflow3 
+
+[Workflow2](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9319972997)
+
+[Workflow3](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9319990479)
+
+
+En los dos casos salia un despliegue pero solo estamos interasados en el ultimo ya que el primero solo tiene el fix sin el año arreglado
+
+La url es la siguiente con el ultimo hash
+
+[Despliegue](http://ais-mipractica4.westeurope.azurecontainer.io:8080/)
+
+![Captura](despliegue.png)
+
+***Artefactos docker***
+
+[Imagen docker](https://hub.docker.com/layers/yassineny01/nitflex/latest-32d9f1c140eace66490e311c4ddb8ad3d45c2b48/images/sha256-d321ef0f169b3eb66cb152847b2fe0fd7ed458d9cfbd949f5b1dbb34f15511c9?context=explore) 
+
+El tag es el siguiente : latest-32d9f1c140eace66490e311c4ddb8ad3d45c2b48
+
+Sobre el mightly que es el workflow 4 que me se ejecuta a las 00:00 y hace un test e2e en cada navegador pero en mi caso solo funciona el MacOs safari y su ultimo ejecucion 
+
+[Workflow4](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9303373090)
+
+
+
+
 
 
 
