@@ -120,7 +120,7 @@ La url es la siguiente con el ultimo hash
 
 El tag es el siguiente : latest-32d9f1c140eace66490e311c4ddb8ad3d45c2b48
 
-Sobre el mightly que es el workflow 4 que me se ejecuta a las 00:00 y hace un test e2e en cada navegador pero en mi caso solo funciona el MacOs safari y su ultimo ejecucion 
+Sobre el nightly que es el workflow 4 que me se ejecuta a las 00:00 y hace un test e2e en cada navegador pero en mi caso solo funciona el MacOs safari y su ultimo ejecucion 
 
 [Workflow4](https://github.com/YassineNy01/ais-yassinenassir-2024-ghf/actions/runs/9303373090)
 
